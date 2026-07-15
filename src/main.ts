@@ -165,3 +165,16 @@ tabPreview.addEventListener('click', () => {
 });
 
 prewarmEngine();
+
+// Deliberate automation hook: compiles a document without touching the UI.
+// The TeX Live harvest script and the e2e suite drive the engine through it.
+declare global {
+  interface Window {
+    compileTexForTest?: (tex: string) => Promise<{ status: number; log: string; pdfBytes: number }>;
+  }
+}
+
+window.compileTexForTest = async (tex) => {
+  const result = await compilePdf(tex);
+  return { status: result.status, log: result.log, pdfBytes: result.pdf?.length ?? 0 };
+};
