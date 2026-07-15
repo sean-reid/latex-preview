@@ -65,14 +65,25 @@ function resetAuxOnClassChange(e: PdfTeXEngine, tex: string): void {
   lastDocClass = docClass;
 }
 
-/** Compile a full LaTeX document to a PDF. */
+// LaTeX resolves \ref, tables of contents, and outlines from the previous
+// pass's aux files, so a first (or changed) document needs another pass.
+const RERUN = /Label\(s\) may have changed|Rerun to get |Table widths have changed\. Rerun/;
+
+/**
+ * Compile a full LaTeX document to a PDF, rerunning while the log asks for
+ * it (capped, like latexmk) so cross-references come out right.
+ */
 export function compilePdf(tex: string): Promise<CompileResult> {
   return enqueue(async () => {
     const e = await getEngine();
     resetAuxOnClassChange(e, tex);
     e.writeMemFSFile('main.tex', tex);
     e.setEngineMainFile('main.tex');
-    return e.compileLaTeX();
+    let result = await e.compileLaTeX();
+    for (let pass = 1; pass < 3 && result.status === 0 && RERUN.test(result.log); pass++) {
+      result = await e.compileLaTeX();
+    }
+    return result;
   });
 }
 
