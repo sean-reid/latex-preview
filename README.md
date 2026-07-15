@@ -25,14 +25,17 @@ A package is supported when its probe document in `scripts/probes.mjs` compiles 
 engine against the checked-in TeX tree. The current set:
 
 - Classes: `article`, `report`, `book`, `letter`
-- Math: `amsmath`, `amssymb`, `amsfonts`, `amsthm`, `mathtools`, `bm`
+- Math: `amsmath`, `amssymb`, `amsfonts`, `amsthm`, `mathtools`, `bm`, `amscd`, `mathrsfs`,
+  `dsfont`, `nicefrac`
+- Physics: `physics`, `braket`, `siunitx` (the v2 series), `cancel`, `slashed`, `tensor`
 - Layout: `geometry`, `fancyhdr`, `setspace`, `parskip`, `multicol`, `lastpage`, `titlesec`
 - Tables: `array`, `booktabs`, `longtable`, `multirow`, `tabularx`, `colortbl`
 - Floats: `float`, `caption`, `subcaption`, `wrapfig`
 - Graphics and color: `graphicx`, `xcolor`
 - Text: `enumitem`, `url`, `verbatim`, `xspace`, `textcomp`, `listings`
+- Algorithms: `algorithm`, `algpseudocode`
 - Fonts and typography: `lmodern`, `microtype`
-- References: `hyperref`, `natbib`
+- References: `hyperref`, `natbib`, `cleveref`
 
 ## Known limits
 
@@ -102,6 +105,8 @@ Two vendored components carry their own licenses:
 - The SwiftLaTeX pdfTeX engine under `public/vendor/` is EPL-2.0 (or GPL-2.0 with the Classpath
   exception). See `public/vendor/swiftlatex.LICENSE.txt`, which also documents the two local
   patches applied to the JS wrapper.
-- The TeX Live files under `public/texlive/` are an unmodified subset of
+- The TeX Live files under `public/texlive/` are a subset of
   [TeX Live](https://tug.org/texlive/) and keep their upstream licenses, chiefly the LaTeX
-  Project Public License and the Knuth License.
+  Project Public License and the Knuth License. One file is local: `expl3.sty` is a stub that
+  declares the L3 layer the engine's format already preloads, because upstream loaders refuse
+  any kernel date other than their own.

@@ -16,6 +16,7 @@ They are bundled here so the PDF compiler runs entirely in the browser from
 this origin. TeX packages are served from this site under /texlive/ and
 cached by the worker; no third-party service is contacted at runtime.
 
-The files under /texlive/ are an unmodified subset of TeX Live
+The files under /texlive/ are a subset of TeX Live
 (https://tug.org/texlive/), distributed under their respective licenses,
-chiefly the LaTeX Project Public License and the Knuth License.
+chiefly the LaTeX Project Public License and the Knuth License. They are
+unmodified except for expl3.sty, a local stub documented in its header.
