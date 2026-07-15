@@ -35,6 +35,10 @@ function injectCsp(): Plugin {
 // so the built site works from any path (root domain or a project subpath).
 export default defineConfig({
   base: './',
+  // No SPA history fallback: a missing file (a TeX package the engine probes
+  // for, above all) must be a real 404, not index.html with a 200 - the
+  // engine would cache the HTML as the requested package.
+  appType: 'mpa',
   plugins: [injectCsp()],
   build: {
     target: 'es2022',
