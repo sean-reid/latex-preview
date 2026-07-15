@@ -243,6 +243,10 @@ $e^{i\pi} + 1 = 0$
 \eqref{eq:g}
 \begin{align*}(a+b)^2 &= a^2 + 2ab + b^2\\ &\geq 4ab \quad \text{for } a,b \geq 0.\end{align*}
 \begin{itemize}\item Works.\end{itemize}
+Cited~\cite{knuth1986}.
+\begin{thebibliography}{9}
+\bibitem{knuth1986} Donald~E. Knuth. \emph{The \TeX book}. Addison-Wesley, 1986.
+\end{thebibliography}
 \end{document}
 `,
   },

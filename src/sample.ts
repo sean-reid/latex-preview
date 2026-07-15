@@ -36,5 +36,15 @@ multi-step work:
   \item When something breaks, the compile log points at the line.
 \end{itemize}
 
+Citations work through the built-in bibliography
+environment~\cite{knuth1986}, and resolve in a single compile here.
+
+\begin{thebibliography}{9}
+\bibitem{knuth1986}
+Donald~E. Knuth.
+\emph{The \TeX book}.
+Addison-Wesley, 1986.
+\end{thebibliography}
+
 \end{document}
 `;
