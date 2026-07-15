@@ -141,6 +141,16 @@ function download(name: string, blob: Blob): void {
 
 compileBtn.addEventListener('click', () => void compile());
 
+// The editor binds Mod-Enter itself; this catches the shortcut when focus
+// sits anywhere else (buttons, the log pane, the page body). A compile
+// already in flight makes the double trigger from the editor path a no-op.
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) {
+    ev.preventDefault();
+    void compile();
+  }
+});
+
 downloadTexBtn.addEventListener('click', () => {
   download('document.tex', new Blob([editor.getText()], { type: 'text/x-tex' }));
 });
