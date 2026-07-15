@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.local
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# AI assistant config
+CLAUDE.md
+.claude/
+
+# Test output
+playwright-report/
+test-results/
+coverage/
