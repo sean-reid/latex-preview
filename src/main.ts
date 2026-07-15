@@ -19,6 +19,8 @@ const openPdfLink = el('open-pdf', HTMLAnchorElement);
 const downloadTexBtn = el('download-tex', HTMLButtonElement);
 const resetBtn = el('reset', HTMLButtonElement);
 const previewEmpty = el('preview-empty', HTMLElement);
+const previewReady = el('preview-ready', HTMLElement);
+const openPdfInline = el('open-pdf-inline', HTMLAnchorElement);
 const previewBusy = el('preview-busy', HTMLElement);
 const previewError = el('preview-error', HTMLElement);
 const errorHint = el('error-hint', HTMLElement);
@@ -39,12 +41,17 @@ const editor = createEditor(el('editor', HTMLElement), loadDocument() ?? SAMPLE_
 let pdfUrl: string | undefined;
 let compiling = false;
 
-type PreviewState = 'empty' | 'busy' | 'error' | 'pdf';
+// iOS Safari does not render blob PDFs inside an iframe; hand those users
+// explicit open and download actions instead of a blank pane.
+const inlinePdfSupported = !/iPad|iPhone/.test(navigator.userAgent);
+
+type PreviewState = 'empty' | 'busy' | 'error' | 'pdf' | 'ready';
 
 function showPreview(state: PreviewState): void {
   previewEmpty.hidden = state !== 'empty';
   previewBusy.hidden = state !== 'busy';
   previewError.hidden = state !== 'error';
+  previewReady.hidden = state !== 'ready';
   pdfFrame.hidden = state !== 'pdf';
 }
 
@@ -68,7 +75,6 @@ async function compile(): Promise<void> {
       );
       const previous = pdfUrl;
       pdfUrl = url;
-      pdfFrame.src = url;
       if (previous) {
         setTimeout(() => {
           URL.revokeObjectURL(previous);
@@ -77,7 +83,13 @@ async function compile(): Promise<void> {
       downloadPdfBtn.disabled = false;
       openPdfLink.href = url;
       openPdfLink.hidden = false;
-      showPreview('pdf');
+      openPdfInline.href = url;
+      if (inlinePdfSupported) {
+        pdfFrame.src = url;
+        showPreview('pdf');
+      } else {
+        showPreview('ready');
+      }
       setStatus(`Compiled in ${((performance.now() - started) / 1000).toFixed(1)} s`);
       setView('preview');
     } else {

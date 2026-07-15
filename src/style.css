@@ -281,6 +281,11 @@ body {
   display: none;
 }
 
+.preview-card .fine {
+  font-size: 0.82rem;
+  margin-top: 1rem;
+}
+
 .spinner {
   width: 1.5rem;
   height: 1.5rem;
@@ -399,6 +404,10 @@ body {
   .btn,
   .viewtab {
     min-height: 44px; /* comfortable touch targets */
+  }
+
+  .btn-primary kbd {
+    display: none; /* keyboard hint means nothing on touch screens */
   }
 }
 
