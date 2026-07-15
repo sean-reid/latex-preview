@@ -1,4 +1,5 @@
 dist/
+dist-harvest/
 public/
 pnpm-lock.yaml
 playwright-report/
