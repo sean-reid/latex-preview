@@ -48,10 +48,28 @@ function enqueue<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
+/**
+ * Auxiliary files persist in the worker between runs so that references and
+ * tables of contents resolve on the next compile of the same document. A
+ * different document class writes incompatible aux macros (letter's
+ * `\@mlabel`, for one), so on a class change the stale files are blanked.
+ */
+const AUX_FILES = ['main.aux', 'main.toc', 'main.lof', 'main.lot', 'main.out'];
+let lastDocClass: string | undefined;
+
+function resetAuxOnClassChange(e: PdfTeXEngine, tex: string): void {
+  const docClass = /\\documentclass[^\n{]*\{([^}]*)\}/.exec(tex)?.[1];
+  if (lastDocClass !== undefined && docClass !== lastDocClass) {
+    for (const file of AUX_FILES) e.writeMemFSFile(file, '');
+  }
+  lastDocClass = docClass;
+}
+
 /** Compile a full LaTeX document to a PDF. */
 export function compilePdf(tex: string): Promise<CompileResult> {
   return enqueue(async () => {
     const e = await getEngine();
+    resetAuxOnClassChange(e, tex);
     e.writeMemFSFile('main.tex', tex);
     e.setEngineMainFile('main.tex');
     return e.compileLaTeX();
