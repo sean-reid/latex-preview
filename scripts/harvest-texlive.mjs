@@ -67,12 +67,16 @@ function serveDist(dir) {
 }
 
 console.log(`${verifyMode ? 'Verifying' : 'Harvesting'} the TeX Live subset…`);
-await promisify(execFile)('pnpm', ['exec', 'vite', 'build'], { cwd: root });
+// Build into a private dir so a dev server or test run on dist/ is untouched.
+const buildDir = path.join(root, 'dist-harvest');
+await promisify(execFile)('pnpm', ['exec', 'vite', 'build', '--outDir', 'dist-harvest'], {
+  cwd: root,
+});
 
 const overlayDir = verifyMode ? undefined : await fetchPinned();
 const mirror = await createMirror({ texliveDir, overlayDir, localOnly: verifyMode });
 const mirrorUrl = await mirror.listen();
-const site = await serveDist(path.join(root, 'dist'));
+const site = await serveDist(buildDir);
 
 const browser = await chromium.launch();
 

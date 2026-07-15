@@ -228,6 +228,71 @@ def f(x):
     ),
   },
   {
+    name: 'physics-notation',
+    tex: doc(
+      String.raw`\usepackage{amsmath}
+\usepackage{physics,braket,cancel,slashed,tensor}`,
+      String.raw`\[\dv{x}{t},\quad \pdv[2]{\psi}{x},\quad \abs{x},\quad \norm{v},\quad
+\ev{\hat{H}},\quad \bra{\phi}\ket{\psi},\quad \Braket{\phi | \psi},\quad
+\comm{\hat{x}}{\hat{p}} = i\hbar\]
+\[\cancel{a} + \bcancel{b},\quad \cancelto{0}{x},\quad \slashed{\partial},\quad
+\tensor{M}{^a_b^c},\quad \tensor[^A_B]{T}{^C_D}\]`,
+    ),
+  },
+  {
+    name: 'math-fonts-extra',
+    tex: doc(
+      String.raw`\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs,dsfont}`,
+      String.raw`\[\mathscr{L}, \mathscr{H}, \mathscr{F},\quad \mathds{1}, \mathds{R}, \mathds{Z}\]`,
+    ),
+  },
+  {
+    name: 'siunitx',
+    tex: doc(
+      String.raw`\usepackage{siunitx}`,
+      String.raw`\SI{9.81}{\metre\per\second\squared},\quad \SI{3e8}{\metre\per\second},\quad
+\si{\kilo\gram},\quad \num{12345.678},\quad \SIrange{10}{20}{\celsius}`,
+    ),
+  },
+  {
+    name: 'cleveref',
+    tex: doc(
+      String.raw`\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}`,
+      String.raw`\begin{equation}\label{eq:one} x = 1 \end{equation}
+\section{A section}\label{sec:one}
+\cref{eq:one}, \Cref{sec:one}, \cref{eq:one,sec:one}`,
+    ),
+  },
+  {
+    name: 'amscd',
+    tex: doc(
+      String.raw`\usepackage{amsmath,amscd}`,
+      String.raw`\[\begin{CD} A @>f>> B \\ @VgVV @VVhV \\ C @>>k> D \end{CD}\]`,
+    ),
+  },
+  {
+    name: 'algorithms',
+    tex: doc(
+      String.raw`\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{nicefrac}`,
+      String.raw`$\nicefrac{1}{2}$
+\begin{algorithm}[H]
+\caption{Euclid}
+\begin{algorithmic}[1]
+\State $r \gets a \bmod b$
+\While{$r \neq 0$}
+  \State $a \gets b$, $b \gets r$, $r \gets a \bmod b$
+\EndWhile
+\State \Return $b$
+\end{algorithmic}
+\end{algorithm}`,
+    ),
+  },
+  {
     name: 'starter-sample',
     tex: String.raw`\documentclass[11pt]{article}
 \usepackage[T1]{fontenc}

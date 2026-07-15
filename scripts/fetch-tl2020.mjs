@@ -34,6 +34,8 @@ export const PINNED_PACKAGES = [
   'multirow',
   'atveryend', // the current version is a stub over kernel hooks the format lacks
   'atbegshi', // same family, same risk
+  'l3packages', // xparse must match the format's preloaded expl3 kernel
+  'siunitx', // v3 needs a newer kernel; TL2020 ships the v2 series
 ];
 
 const sleep = promisify(setTimeout);
