@@ -269,6 +269,11 @@ body {
   background: var(--bg);
 }
 
+/* display: block above would otherwise outrank the user-agent [hidden] rule. */
+.pdf-frame[hidden] {
+  display: none;
+}
+
 .preview-card {
   max-width: 34rem;
   margin: 3rem auto;

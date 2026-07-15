@@ -39,6 +39,7 @@ const editor = createEditor(el('editor', HTMLElement), loadDocument() ?? SAMPLE_
 });
 
 let pdfUrl: string | undefined;
+let pdfBlob: Blob | undefined;
 let compiling = false;
 
 // iOS Safari does not render blob PDFs inside an iframe; hand those users
@@ -70,11 +71,11 @@ async function compile(): Promise<void> {
   try {
     const result = await compilePdf(editor.getText());
     if (result.status === 0 && result.pdf) {
-      const url = URL.createObjectURL(
-        new Blob([result.pdf as BlobPart], { type: 'application/pdf' }),
-      );
+      const blob = new Blob([result.pdf as BlobPart], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
       const previous = pdfUrl;
       pdfUrl = url;
+      pdfBlob = blob;
       if (previous) {
         setTimeout(() => {
           URL.revokeObjectURL(previous);
@@ -156,12 +157,9 @@ downloadTexBtn.addEventListener('click', () => {
 });
 
 downloadPdfBtn.addEventListener('click', () => {
-  if (!pdfUrl) return;
-  void fetch(pdfUrl)
-    .then((r) => r.blob())
-    .then((blob) => {
-      download('document.pdf', blob);
-    });
+  // Straight from the kept blob: fetching the blob URL instead would run
+  // afoul of the production CSP (connect-src 'self').
+  if (pdfBlob) download('document.pdf', pdfBlob);
 });
 
 resetBtn.addEventListener('click', () => {
