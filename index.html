@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Write LaTeX, get a PDF. Compiles with pdfTeX in your browser; documents never leave your machine."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>LaTeX Preview</title>
+  </head>
+  <body data-view="editor">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="wordmark">
+          <span class="tex">L<span class="tex-a">a</span>T<span class="tex-e">e</span>X</span>
+          Preview
+        </h1>
+        <p class="tagline">pdfTeX in your browser. Documents never leave your machine.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="compile" class="btn btn-primary" type="button">
+          Compile <kbd id="compile-kbd" aria-hidden="true"></kbd>
+        </button>
+      </div>
+    </header>
+
+    <nav class="viewtabs" aria-label="Panel">
+      <button id="tab-editor" class="viewtab" type="button" aria-pressed="true">Editor</button>
+      <button id="tab-preview" class="viewtab" type="button" aria-pressed="false">PDF</button>
+    </nav>
+
+    <main class="split">
+      <section class="pane pane-editor" aria-label="LaTeX source editor">
+        <div class="pane-head">
+          <span class="pane-title">document.tex</span>
+          <span class="pane-head-spacer"></span>
+          <button id="reset" class="btn btn-subtle" type="button">Reset</button>
+          <button id="download-tex" class="btn btn-subtle" type="button">Download .tex</button>
+        </div>
+        <div id="editor" class="editor-host"></div>
+      </section>
+
+      <section class="pane pane-preview" aria-label="PDF preview">
+        <div class="pane-head">
+          <span id="status" class="pane-title status" role="status">Ready</span>
+          <span class="pane-head-spacer"></span>
+          <a id="open-pdf" class="btn btn-subtle" href="#" target="_blank" rel="noopener" hidden>
+            Open
+          </a>
+          <button id="download-pdf" class="btn btn-subtle" type="button" disabled>
+            Download PDF
+          </button>
+        </div>
+        <div id="preview" class="preview">
+          <div id="preview-empty" class="preview-card">
+            <p>
+              Press <strong>Compile</strong> to typeset the document. The first run downloads the
+              TeX engine and packages, so it takes a few seconds; after that it is quick.
+            </p>
+          </div>
+          <div id="preview-busy" class="preview-card" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="busy-note">Compiling with pdfTeX&hellip;</p>
+          </div>
+          <div id="preview-error" class="preview-card preview-error" hidden>
+            <p class="error-title">Compile failed</p>
+            <p id="error-hint" class="error-hint" hidden></p>
+            <button id="goto-line" class="btn btn-subtle" type="button" hidden></button>
+            <pre id="error-log" class="error-log" tabindex="0"></pre>
+          </div>
+          <iframe id="pdf-frame" class="pdf-frame" title="Compiled PDF" hidden></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Everything compiles locally with the
+        <a href="https://github.com/SwiftLaTeX/SwiftLaTeX" rel="noopener">SwiftLaTeX</a> build of
+        pdfTeX; packages are a self-hosted
+        <a href="https://tug.org/texlive/" rel="noopener">TeX Live</a> subset. No servers, no
+        tracking.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

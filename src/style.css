@@ -1,0 +1,421 @@
+:root {
+  --bg: #f7f6f3;
+  --panel: #ffffff;
+  --border: #e3e1da;
+  --text: #24221e;
+  --muted: #6e6a61;
+  --accent: #30587f;
+  --accent-strong: #274a6b;
+  --accent-text: #ffffff;
+  --error: #a23b38;
+  --error-bg: #fbf1f0;
+  --code-bg: #f2f0ec;
+  --shadow: 0 1px 2px rgb(36 34 30 / 6%);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191d;
+    --panel: #1e2126;
+    --border: #2d3138;
+    --text: #e7e5e0;
+    --muted: #9b988f;
+    --accent: #86aed4;
+    --accent-strong: #a3c3e2;
+    --accent-text: #10151b;
+    --error: #d98a86;
+    --error-bg: #2a1f1e;
+    --code-bg: #23262c;
+    --shadow: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.5 -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* The traditional lowered-and-raised letters of the LaTeX wordmark. */
+.tex-a {
+  display: inline-block;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  transform: translateY(-0.22em);
+  margin: 0 -0.06em;
+}
+
+.tex-e {
+  display: inline-block;
+  font-size: 1em;
+  text-transform: uppercase;
+  transform: translateY(0.22em);
+  margin: 0 -0.08em;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  margin-left: auto;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.btn-primary kbd {
+  font: 0.72rem/1 inherit;
+  opacity: 0.75;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  padding: 0.1rem 0.3rem;
+}
+
+.btn-subtle {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-subtle:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ---------- Split layout ---------- */
+
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pane-editor {
+  border-right: 1px solid var(--border);
+}
+
+.pane-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  min-height: 2.5rem;
+}
+
+.pane-title {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pane-head-spacer {
+  flex: 1;
+}
+
+/* ---------- Editor ---------- */
+
+.editor-host {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cm-editor {
+  height: 100%;
+  background: var(--panel);
+  font-size: 13.5px;
+}
+
+.cm-editor .cm-content {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  caret-color: var(--accent);
+}
+
+.cm-editor .cm-gutters {
+  background: var(--panel);
+  color: var(--muted);
+  border-right: 1px solid var(--border);
+}
+
+.cm-editor .cm-activeLine {
+  background: rgb(128 128 128 / 7%);
+}
+
+.cm-editor .cm-activeLineGutter {
+  background: rgb(128 128 128 / 10%);
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+/* ---------- Preview ---------- */
+
+.preview {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: var(--bg);
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--bg);
+}
+
+.preview-card {
+  max-width: 34rem;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.preview-card[hidden] {
+  display: none;
+}
+
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 auto 1rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ---------- Errors ---------- */
+
+.preview-error {
+  text-align: left;
+  max-width: 44rem;
+}
+
+.error-title {
+  color: var(--error);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.error-hint {
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+}
+
+.error-log {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow: auto;
+  max-height: 50vh;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+/* ---------- Status ---------- */
+
+.status {
+  color: var(--text);
+}
+
+/* ---------- View tabs (narrow screens) ---------- */
+
+.viewtabs {
+  display: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.viewtab {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 0;
+  cursor: pointer;
+}
+
+.viewtab[aria-pressed='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .tagline {
+    display: none;
+  }
+
+  .viewtabs {
+    display: flex;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane-editor {
+    border-right: 0;
+  }
+
+  body[data-view='editor'] .pane-preview {
+    display: none;
+  }
+
+  body[data-view='preview'] .pane-editor {
+    display: none;
+  }
+
+  .btn,
+  .viewtab {
+    min-height: 44px; /* comfortable touch targets */
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  padding: 0.5rem 1rem;
+}
+
+.foot p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.foot a {
+  color: inherit;
+}
